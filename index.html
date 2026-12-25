@@ -815,7 +815,7 @@ fieldset{border:0;padding:0;margin:0 0 16px}legend{font-weight:700;padding:0;mar
 <section id="hal-beranda">
   <div class="panggung"><div class="wrap">
     <h1>Bingung sampahmu masuk tong mana?</h1>
-    <p>PILAHIN memberi tahu tong yang tepat dan cara mengolah sampahnya. Untuk siswa, guru, dan warga <span class="sekolah"></span>.</p>
+    <p>PILAHIN memberi tahu tong yang tepat dan cara mengolah sampahnya. Bisa dipakai di sekolah dan di rumah.</p>
     <a class="btn utamaBesar" href="#pilah">Cek sampahku</a>
     <p id="ajakMasuk" style="font-size:1rem;margin:14px 0 0"><a href="#masuk">Masuk dengan sekolah dan kelasmu</a> untuk mencatat dan melapor.</p>
     <div class="tongs" id="tongs"></div>
@@ -852,7 +852,7 @@ fieldset{border:0;padding:0;margin:0 0 16px}legend{font-weight:700;padding:0;mar
     <button type="button" class="cara" id="bCari"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.500 16.500L21 21"/></svg><span><b>Ketik namanya</b><small>Contoh: botol plastik, baterai</small></span></button>
     <button type="button" class="cara" id="bTanya"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v12H11l-5 4v-4H4z"/><path d="M9 10h6"/></svg><span><b>Jawab pertanyaan</b><small>Kalau kamu bingung ini sampah apa</small></span></button>
   </div>
-  <div class="awas"><strong>Baterai, lampu, benda pecah, atau cairan kimia?</strong> Jangan dipegang untuk difoto. Panggil guru.</div>
+  <div class="awas"><strong>Baterai, lampu, benda pecah, atau cairan kimia?</strong> Jangan dipegang untuk difoto. Panggil guru atau orang tua.</div>
   <input type="file" id="ambilFoto" accept="image/*" capture="environment" hidden aria-label="Ambil foto sampah">
   <input type="file" id="pilihFoto" accept="image/*" hidden aria-label="Pilih foto sampah">
   <div class="card" id="cKamera" hidden>
@@ -923,6 +923,7 @@ fieldset{border:0;padding:0;margin:0 0 16px}legend{font-weight:700;padding:0;mar
   </div>
   <div class="card" data-l="1" hidden>
     <h3>Di mana letaknya?</h3><p>Tekan <strong>Pakai lokasiku</strong>, atau geser peta sampai ujung pin tepat di tempatnya.</p>
+    <p class="info">Peta bisa dilihat semua orang. Tandai hanya sekolah atau tempat umum, <strong>jangan rumah siapa pun</strong>.</p>
     <div class="baris"><button type="button" class="btn" id="gpsT">Pakai lokasiku</button></div><p id="pesanGps" class="soft" role="status"></p>
     <div class="bidik"><div id="petaPilih" class="kotakPeta" role="region" aria-label="Peta untuk memilih lokasi"></div></div>
     <p></p><label for="t_lokasi">Nama tempat</label><input id="t_lokasi" maxlength="60" placeholder="Contoh: samping kantin">
@@ -947,6 +948,7 @@ fieldset{border:0;padding:0;margin:0 0 16px}legend{font-weight:700;padding:0;mar
 <section id="hal-olah" class="wrap" hidden>
   <h1>Olah sampai tuntas</h1>
   <p>Setelah dipilah, ini yang dilakukan pada tiap jenis sampah.</p>
+  <article class="card olah" style="--warna:var(--utama)"><div><h3>Memulai di rumah</h3><ol><li>Siapkan tiga wadah: organik, bahan yang bisa disetor, dan residu.</li><li>Beri tulisan di tiap wadah supaya semua anggota keluarga tahu.</li><li>Simpan baterai dan lampu di wadah terpisah, jauh dari jangkauan anak kecil.</li><li>Setiap selesai memilah, buka Pilah lalu catat <strong>Di rumah</strong>.</li></ol></div></article>
   <article class="card olah" style="--warna:var(--organik)"><div>
     <h3>Organik menjadi kompos</h3>
     <ol><li>Siapkan ember atau tong berlubang yang punya tutup.</li><li>Masukkan 1 bagian sisa sayur atau buah dan 2 bagian daun kering.</li><li>Aduk seminggu sekali. Lembapnya seperti spons yang sudah diperas.</li><li>Panen setelah sekitar 1-3 bulan, saat warnanya gelap dan berbau tanah.</li></ol>
@@ -974,7 +976,7 @@ fieldset{border:0;padding:0;margin:0 0 16px}legend{font-weight:700;padding:0;mar
   <p>Seberapa banyak sampah yang berhasil diolah atau disetor.</p>
   <p><span class="hidup"></span></p>
   <h2>Dipilah hari ini</h2>
-  <div class="hitungan" id="hitung1"></div><p id="hitungKet1" class="soft"></p>
+  <div class="hitungan" id="hitung1"></div><p id="hitungTempat" class="label"></p><p id="hitungKet1" class="soft"></p>
   <div id="perKelas" hidden><h3>Per kelas</h3><div id="barisKelas"></div></div>
   <h2>Hasil timbangan</h2>
   <p id="infoContoh" class="info" hidden><strong>Ini data contoh.</strong> Angka asli muncul setelah tim menghubungkan data sekolah.</p>
@@ -1009,6 +1011,7 @@ fieldset{border:0;padding:0;margin:0 0 16px}legend{font-weight:700;padding:0;mar
   <div class="card"><table class="lipat"><thead><tr><th>Nilai</th><th style="text-align:left">Prioritas</th><th style="text-align:left">Tindakan</th></tr></thead><tbody id="tabelPrior"></tbody></table></div>
   <h2>Pertanyaan umum</h2>
   <p>Tekan tombol <strong>Tanya PILAHIN</strong> di pojok bawah untuk bertanya langsung.</p>
+  <details><summary>Bisa dipakai di rumah?</summary><p>Bisa. Saat mencatat, pilih <strong>Di rumah</strong>. Alamat rumahmu tidak diminta dan tidak muncul di peta.</p></details>
   <details><summary>Apakah fotoku disimpan?</summary><p>Tidak oleh PILAHIN. Foto diproses di perangkatmu dan tidak dikirim ke mana pun.</p></details>
   <details><summary>Apa saja yang tercatat?</summary><p>Sekolah, kelas, jenis sampah, waktu, lokasi sampah, dan isi pesan yang kamu kirim. Namamu tidak diminta.</p></details>
   <details><summary>Kenapa saran kamera bisa salah?</summary><p>Kamera menebak dari bentuk dan warna. Cahaya gelap, latar ramai, atau sampah penyok membuatnya keliru. Pakai Jawab pertanyaan kalau tidak ada saran yang cocok.</p></details>
@@ -1126,7 +1129,7 @@ const CONTOH = {contoh:true, atur:{}, hari:hariIni(),
   data:[[1,12,1,6,31,2],[2,15,1,7,26,0],[3,16,2,8,22,3],[4,17,2,8,18,1]].map(x => ({tanggal:"Minggu " + x[0], unit:"Sekolah", organik:x[1], plastik_olah:x[2], setor:x[3], residu:x[4], b3_buah:x[5]})),
   peta:[["tong","Tong pilah dekat gerbang",-6.1745,106.8242],["tong","Tong pilah kantin",-6.1768,106.8296],["tong","Tong pilah lapangan",-6.1771,106.8239],["kompos","Tempat kompos taman",-6.1779,106.8262],["setor","Titik setor bank sampah",-6.1738,106.8287],["b3","Serahkan B3 di kantor",-6.1757,106.8309],
     ["masalah","Sampah berserakan, samping kantin",-6.17640,106.82840,"Tinggi","Ditangani","Plastik",0],["masalah","Tong penuh, samping kantin",-6.17655,106.82860,"Tinggi","Ditangani","Plastik",2],["masalah","Sampah berserakan, samping kantin",-6.17630,106.82855,"Sedang","Selesai","Campuran",6],["masalah","Tong penuh, lapangan",-6.17720,106.82400,"Sedang","Selesai","Plastik",4],["masalah","Isi tong tercampur, lapangan",-6.17700,106.82425,"Rendah","Ditangani","Organik",9],["masalah","Sampah berserakan, belakang taman",-6.17850,106.82720,"Sedang","Ditangani","Organik",16]].map((x, i) => { const d = new Date(); d.setDate(d.getDate() - (x[7] || 0)); return {id:"contoh-" + i, waktu:x[7] === undefined ? "" : hariIni(d), jenis:x[0], nama:x[1], sampah:x[6] || "", lat:x[2], lng:x[3], prioritas:x[4] || "", status:x[5] || "Aktif"}; }),
-  sekolah:[], hitung:[{tanggal:hariIni(), kelas:"7A", organik:5, plastik:8, setor:4, residu:2, b3:1},{tanggal:hariIni(), kelas:"8B", organik:4, plastik:6, setor:2, residu:3, b3:0}]};
+  sekolah:[], hitung:[{tanggal:hariIni(), kelas:"7A", organik:5, plastik:8, setor:4, residu:2, b3:1},{tanggal:hariIni(), kelas:"8B", organik:4, plastik:6, setor:2, residu:3, b3:0, tempat:"Rumah"}]};
 
 /* Masuk: sekolah, kelas, dan kode sekolah, tanpa nama */
 let HITUNG = [], WARGA = null, SEKOLAH = [], tujuanMasuk = "";
@@ -1176,14 +1179,15 @@ function fokus(){ if (!$("jawaban").querySelector("button")) { tombolCatat(); $(
 const JENIS_CATAT = {"Masuk tong organik":"organik","Masuk tong plastik":"plastik","Daur ulang mandiri":"plastik","Pisahkan untuk bank sampah":"setor","Masuk tong residu":"residu","Serahkan ke guru atau petugas":"b3"};
 function tombolCatat(){ const jenis = JENIS_CATAT[$("jawaban").querySelector("h2").textContent]; if (!jenis || !LINK) return;
   if (!WARGA) { const a = tbl("Masuk untuk mencatat", () => { tujuanMasuk = "pilah"; location.hash = "masuk"; }); a.style.marginRight = "9px"; $("jawaban").append(a); return; }
-  const b = tbl("Sudah kubuang, catat", async () => { b.disabled = true; b.textContent = "Mencatat..."; try { await sebagai({aksi:"hitung", jenis}); b.textContent = "Tercatat, terima kasih!"; perbarui(true); } catch (e) { b.disabled = false; b.textContent = "Belum tercatat. " + cekKode(e); } }); b.style.marginRight = "9px"; $("jawaban").append(b); }
+  const p = el("p", "Sudah dibuang? Catat tempatnya."), k = el("div", null, "baris"), kirim = async (tempat, b) => { const t = [...k.children]; t.forEach(x => x.disabled = true); p.textContent = "Mencatat..."; try { await sebagai({aksi:"hitung", jenis, tempat}); p.textContent = `Tercatat ${tempat === "Rumah" ? "di rumah" : "di sekolah"}, terima kasih!`; k.remove(); perbarui(true); } catch (e) { t.forEach(x => x.disabled = false); p.textContent = "Belum tercatat. " + cekKode(e) + "."; } };
+  k.append(tbl("Di sekolah", () => kirim("Sekolah")), tbl("Di rumah", () => kirim("Rumah"))); $("jawaban").append(p, k); }
 function opsi(j, d){ const k = el("div", null, "baris"); d.forEach(([t, f]) => k.append(tbl(t, () => { f(); fokus(); }))); j.append(k); }
-const kompos = () => jawab("organik","Masuk tong organik","Akan diolah menjadi kompos untuk taman sekolah.");
+const kompos = () => jawab("organik","Masuk tong organik","Akan diolah menjadi kompos untuk tanaman.");
 const residu = isi => jawab("residu","Masuk tong residu", isi || "Belum bisa diolah di sekolah, jadi petugas yang mengangkutnya.");
 const setor = () => jawab("setor","Pisahkan untuk bank sampah","Pastikan bersih dan kering. Kalau bank sampah tidak menerimanya, masukkan ke tong residu.");
 const tajam = () => jawab("b3","Jangan disentuh, panggil petugas","Benda ini bisa melukai. Petugas akan membungkusnya sebelum masuk residu.");
 function b3(){ const j = jawab("b3","Berhenti dulu: ini bisa berbahaya","Jangan dibuka, dipecahkan, atau dibakar. Apakah barangnya pecah, bocor, atau menggembung?");
-  opsi(j, [["Ya, atau tidak yakin", () => jawab("b3","Menjauh dan panggil guru sekarang","Jangan disentuh dan jangan dibersihkan sendiri. Ajak teman di sekitarmu menjauh juga.")],["Tidak, masih utuh", () => jawab("b3","Serahkan ke guru atau petugas","Jangan masukkan ke tong biasa. Petugas akan menyimpannya dengan aman, lalu menyetorkannya ke tempat resmi.")]]); }
+  opsi(j, [["Ya, atau tidak yakin", () => jawab("b3","Menjauh, panggil guru atau orang tua sekarang","Jangan disentuh dan jangan dibersihkan sendiri. Ajak teman di sekitarmu menjauh juga.")],["Tidak, masih utuh", () => jawab("b3","Serahkan ke guru atau petugas","Jangan masukkan ke tong biasa. Di sekolah, petugas menyimpannya dengan aman lalu menyetorkannya ke tempat resmi. Di rumah, minta orang tua menyimpannya di wadah tertutup dan bertanya ke sekolah atau Dinas Lingkungan Hidup.")]]); }
 function plastik(){ opsi(jawab("plastik","Plastik: pilih caranya","Bersihkan dulu. Apakah ada barang yang memang dibutuhkan dan bisa dibuat dari ini?"),
   [["Ya, ada", () => jawab("plastik","Daur ulang mandiri","Cuci, keringkan, lalu buat barangnya. Jangan dibakar atau dilelehkan.")],["Tidak ada", () => opsi(jawab("plastik","Cek bank sampah","Apakah bank sampah menerima jenis ini dalam keadaan bersih?"),[["Ya, atau belum tahu", () => jawab("plastik","Masuk tong plastik","Tim akan memilah, menimbang, dan menyetorkannya ke bank sampah.")],["Tidak diterima", () => residu("Belum ada jalur olahnya. Lain kali, coba pilih yang bisa dipakai ulang.")]])]]); }
 const JAWAB = {organik:kompos, tolak:() => residu("Jangan masukkan ke kompos, karena bisa bau dan mengundang hama."), plastik, setor, b3, residu:() => residu(), tajam};
@@ -1385,7 +1389,8 @@ function terapkan(d){
   const h = {}; d.hitung.forEach(x => Object.keys(WARNA_HITUNG).forEach(k => h[k] = (h[k] || 0) + (x[k] || 0))); const n = Object.keys(WARNA_HITUNG).reduce((s, k) => s + (h[k] || 0), 0);
   [0, 1].forEach(i => { $("hitung" + i).replaceChildren(...Object.entries(WARNA_HITUNG).map(([k, [nm, w]]) => { const x = el("div"); x.style.setProperty("--warna", w); x.append(el("strong", fmt(h[k] || 0)), el("span", nm)); return x; })); });
   $("hitungKet0").textContent = n ? `${fmt(n)} sampah sudah dipilah hari ini.` : "Belum ada yang tercatat hari ini. Jadilah yang pertama!"; $("hitungKet1").textContent = d.contoh ? "Angka contoh." : "Jumlah barang yang dicatat sendiri oleh pengguna lewat menu Pilah.";
-  const kelas = d.hitung.filter(x => x.kelas).map(x => [x.kelas, Object.keys(WARNA_HITUNG).reduce((s, k) => s + (x[k] || 0), 0)]).sort((x, y) => y[1] - x[1]); $("perKelas").hidden = !kelas.length || !WARGA && !d.contoh; const mk = Math.max(1, ...kelas.map(x => x[1]));
+  const jml = x => Object.keys(WARNA_HITUNG).reduce((s, k) => s + (x[k] || 0), 0), rumah = d.hitung.filter(x => x.tempat === "Rumah").reduce((s, x) => s + jml(x), 0); $("hitungTempat").textContent = `Di sekolah: ${fmt(n - rumah)}. Di rumah: ${fmt(rumah)}.`;
+  const kelas = Object.entries(d.hitung.filter(x => x.kelas).reduce((o, x) => { o[x.kelas] = (o[x.kelas] || 0) + jml(x); return o; }, {})).sort((x, y) => y[1] - x[1]); $("perKelas").hidden = !kelas.length || !WARGA && !d.contoh; const mk = Math.max(1, ...kelas.map(x => x[1]));
   $("barisKelas").replaceChildren(...kelas.map(([k, v]) => { const x = el("div", null, "kelasBaris"), rel = el("div", null, "rel"), i = el("i"); rel.style.setProperty("--warna", "var(--organik)"); i.style.width = v / mk * 100 + "%"; rel.append(i); x.append(el("span", k), rel, el("span", fmt(v), "angka")); return x; }));
   DATA = d.data; const pilihan = $("unit").value, unit = [...new Set(DATA.map(r => r.unit).filter(Boolean))]; $("unit").replaceChildren(new Option("Semua catatan", ""), ...unit.map(u => new Option(u, u))); $("unit").value = unit.includes(pilihan) ? pilihan : ""; $("pilihUnit").hidden = unit.length < 2; $("isiHasil").hidden = !DATA.length;
   if (DATA.length) { DATA.every(r => /^\d{4}-/.test(r.tanggal)) && DATA.sort((x, y) => x.tanggal.localeCompare(y.tanggal)); $("pesanData").textContent = ""; tampil(); $("ringkas").textContent = `${tertangani(tampilan[tampilan.length-1])}% sampah tertangani. Target kita ${TARGET}%.`; $("misi0").textContent = misi(tampilan); }
@@ -1438,6 +1443,7 @@ const TOPIK = [
   [/privasi|data ku|dataku|rahasia|foto.*(simpan|kirim|aman|sebar)|aman gak|aman tidak/, "Fotomu diproses di perangkatmu dan tidak dikirim. Yang tercatat hanya sekolah, kelas, jenis sampah, waktu, lokasi sampah, dan isi pesan yang kamu kirim. Namamu tidak diminta."],
   [/kamera|foto|scan/, "Buka Pilah, lalu Foto sampahnya. Foto satu sampah dari dekat di tempat terang. Kamera bisa salah, jadi kamu yang memastikan. Kalau kamera tidak terbuka, pilih foto dari galeri.", [["Buka Pilah", ke_("pilah")]]],
   [/peta|lokasi|di mana tong|dimana tong|tong terdekat/, "Letak tong dan tempat setor bisa dilihat di peta.", [["Buka peta", ke_("peta")]]],
+  [/(di|buat|untuk|dari) rumah|rumahku/, "Bisa! Cek sampahmu seperti biasa, lalu saat mencatat pilih Di rumah. Alamatmu tidak diminta. Jangan menandai rumah di peta, karena peta bisa dilihat semua orang.", [["Memulai di rumah", ke_("olah")]]],
   [/skor|statistik/, "Halaman Hasil menampilkan jumlah sampah yang dipilah hari ini dan hasil timbangan mingguan.", [["Lihat hasil", ke_("hasil")]]],
   [/kuis|game|main/, "Ada kuis 10 soal tentang memilah sampah.", [["Mulai kuis", ke_("kuis")]]],
   [/saran|kritik|usul|error|eror|bug|web.*(rusak|lemot|lambat)/, "Kirim saja lewat halaman saran. Pesanmu dibaca tim sekolah dan pengelola PILAHIN.", [["Kirim saran", ke_("saran")]]]
