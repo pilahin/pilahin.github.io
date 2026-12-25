@@ -878,9 +878,11 @@ async function ambilGaya(){
 }
 const SUMBER_PETA = '<a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> &copy; <a href="https://www.openmaptiles.org/" target="_blank" rel="noopener">OpenMapTiles</a> Data <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>';
 const petaRingan = () => L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {maxZoom:19, attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'});
+/* Perangkat tanpa WebGL memakai peta gambar biasa */
+const bisaGL = () => { try { const c = document.createElement("canvas"), g = c.getContext("webgl2") || c.getContext("webgl"); if (!g) return false; const x = g.getExtension("WEBGL_lose_context"); if (x) x.loseContext(); return true; } catch (e) { return false; } };
 async function pasangAlas(m, ringan){
-  const no = m._noAlas = (m._noAlas || 0) + 1, ganti = l => { if (no !== m._noAlas) return; if (m._alas) m._alas.remove(); m._alas = l; l.addTo(m); m.attributionControl[l._lengkap ? "addAttribution" : "removeAttribution"](SUMBER_PETA); };
-  if (ringan) return ganti(petaRingan());
+  const no = m._noAlas = (m._noAlas || 0) + 1, ganti = l => { if (no !== m._noAlas) return; const lama = m._alas; m._alas = null; if (lama) try { lama.remove(); } catch (e) { delete m._layers[L.stamp(lama)]; } try { l.addTo(m); } catch (e) { m.off(l.getEvents ? l.getEvents() : {}, l); delete m._layers[L.stamp(l)]; l._map = null; if (l._container) l._container.remove(); throw e; } m._alas = l; m.attributionControl[l._lengkap ? "addAttribution" : "removeAttribution"](SUMBER_PETA); };
+  if (ringan || !bisaGL()) return ganti(petaRingan());
   try { const [g] = await Promise.all([ambilGaya(), siapkanGL()]); if (no !== m._noAlas) return; const l = L.maplibreGL({style:JSON.parse(JSON.stringify(g))}); l._lengkap = true; ganti(l); }
   catch (e) { ganti(petaRingan()); }
 }
