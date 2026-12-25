@@ -705,6 +705,8 @@ th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:right;whit
 
 .kotakPeta{height:min(62vh,460px);min-height:320px;border-radius:16px;border:1px solid var(--line);z-index:0;font:inherit;background:#dfe9e4}
 .kotakPeta .leaflet-control-zoom a{display:block;color:#12332a;text-align:center}.leaflet-container a{font-weight:400}.leaflet-popup-content{font:15px/1.45 Figtree,sans-serif;color:#12332a}.leaflet-popup-content b{display:block;font-size:16px}.leaflet-container .leaflet-popup-content a{color:#0f5c3f;font-weight:700}
+.saklarPeta{display:flex;gap:4px;padding:4px;margin:0 0 10px;border:1px solid var(--line);border-radius:12px;background:var(--card)}.saklarPeta button{flex:1;min-height:42px;padding:6px 8px;margin:0;border:0;border-radius:9px;background:none;font-size:.95rem;text-align:center;white-space:nowrap;justify-content:center}.saklarPeta button[aria-pressed=true]{background:#0f5c3f;color:#fff}
+.leaflet-popup-content .tblPopup{display:block;margin-top:9px;min-height:40px;padding:6px 12px;background:#0f5c3f;color:#fff;border-color:#0f5c3f}iframe.gmaps{display:block;width:100%}.ketGoogle{margin:10px 0 0}.namaTitik.leaflet-tooltip{background:none;border:0;box-shadow:none;padding:0;color:#12332a;font:700 13px/1.2 Figtree,sans-serif;white-space:normal;width:max-content;max-width:130px;text-align:center;text-shadow:0 0 2px #fff,0 0 2px #fff,0 0 3px #fff,0 0 4px #fff}.namaTitik.leaflet-tooltip::before{display:none}.jauh .namaTitik{display:none}
 .titik{display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;border:3px solid #fff;color:#fff;font:800 16px/1 Figtree,sans-serif;box-shadow:0 1px 4px #0007;background:var(--warna)}
 .titik.tong{--warna:#0f5c3f}.titik.kompos{--warna:#7a4d22}.titik.setor{--warna:#2b78c5}.titik.b3{--warna:#9b2412}.titik.masalah{--warna:#d23c28;border-radius:9px}.titik.selesai{--warna:#5d6b65}
 .bidik{position:relative}.bidik::after{content:"";position:absolute;z-index:500;left:50%;top:50%;width:30px;height:30px;border-radius:50% 50% 50% 0;background:#d23c28;border:5px solid #fff;transform:translate(-50%,-121%) rotate(-45deg);pointer-events:none;box-shadow:0 2px 6px #0007}
@@ -793,7 +795,7 @@ fieldset{border:0;padding:0;margin:0 0 16px}legend{font-weight:700;padding:0;mar
 .gugus{display:flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:50%;background:#12332a;color:#fff;border:3px solid #fff;font:800 16px/1 Figtree,sans-serif;box-shadow:0 1px 5px #0008}
 .batangPeta{grid-template-columns:7.5em 1fr 2em;font-size:.93rem}.panelPeta .rel{height:18px}
 @media(min-width:800px){.ruangPeta{display:grid;grid-template-columns:1.55fr 1fr;gap:18px;align-items:start}.panelPeta{max-height:620px;overflow-y:auto}}
-.ruangPeta.penuh{position:fixed;inset:0;z-index:1200;padding:12px;overflow-y:auto}.ruangPeta.penuh #petaUtama{height:calc(100dvh - 118px)}@media(min-width:800px){.ruangPeta.penuh{grid-template-columns:1fr 390px;overflow:hidden}.ruangPeta.penuh .panelPeta{max-height:calc(100dvh - 24px)}}@media(max-width:799px){.ruangPeta.penuh #petaUtama{height:62dvh}}footer.wrap{padding-top:20px;padding-bottom:20px}footer{border-top:1px solid var(--line);padding:20px 0;font-size:.92rem;color:var(--soft)}
+.ruangPeta.penuh{position:fixed;inset:0;z-index:1200;padding:12px;overflow-y:auto}.ruangPeta.penuh #petaUtama,.ruangPeta.penuh .gmaps{height:calc(100dvh - 270px)!important}@media(min-width:800px){.ruangPeta.penuh{grid-template-columns:1fr 390px;overflow:hidden}.ruangPeta.penuh .panelPeta{max-height:calc(100dvh - 24px)}}@media(max-width:799px){.ruangPeta.penuh #petaUtama{height:62dvh}}footer.wrap{padding-top:20px;padding-bottom:20px}footer{border-top:1px solid var(--line);padding:20px 0;font-size:.92rem;color:var(--soft)}
 @media(min-width:800px){.duaKolom{display:grid;grid-template-columns:1.6fr 1fr;gap:22px;align-items:start}}
 @media print{@page{margin:14mm}html,html.besar{font-size:14px}header,footer,.takcetak{display:none!important}main{padding:0}.card,.minggu,tr,li{break-inside:avoid}h2{break-after:avoid;margin-top:26px}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}.geser{overflow:visible}th,td{padding:6px 5px;white-space:normal}body{padding:0}}
 </style>
@@ -883,7 +885,7 @@ fieldset{border:0;padding:0;margin:0 0 16px}legend{font-weight:700;padding:0;mar
   <div class="ruangPeta" id="ruangPeta">
     <div class="sisiPeta">
       <div id="petaUtama" class="kotakPeta" role="region" aria-label="Peta sampah"></div>
-      <div class="bilahPeta"><p class="soft">Ketuk nama tempat untuk melihat keterangannya.</p><button type="button" id="penuh" aria-pressed="false">Layar penuh</button></div>
+      <div class="bilahPeta"><p class="soft">Nama tempat kurang lengkap? Pilih Google Maps di atas peta.</p><button type="button" id="penuh" aria-pressed="false">Layar penuh</button></div>
       <p id="pesanPeta" class="soft" role="status"></p>
     </div>
     <div class="panelPeta">
@@ -1155,6 +1157,17 @@ function kotakCari(peta, induk, pilih){
     catch (x) { h.replaceChildren(el("p", x.message, "soft")); } finally { b.disabled = false; } };
   f.onsubmit = jalan; i.oninput = () => { if (!i.value) h.replaceChildren(); };
 }
+/* Google Maps di dalam halaman (sematan gratis tanpa kunci). Titik PILAHIN tidak bisa digambar di atasnya, jadi disediakan tombol pindah. */
+const urlGoogle = (lat, lng, z, satelit, pin) => `https://maps.google.com/maps?${pin ? "q" : "ll"}=${lat.toFixed(6)},${lng.toFixed(6)}&z=${Math.round(z)}${satelit ? "&t=h" : ""}&hl=id&output=embed`;
+function saklarPeta(peta, induk, ket, pilih){
+  const bar = el("div", null, "saklarPeta"), info = el("p", ket, "soft ketGoogle"), f = el("iframe", null, "kotakPeta gmaps"); let mode = "pilahin", pin = null, asal = null, tunda;
+  bar.setAttribute("role", "group"); bar.setAttribute("aria-label", "Pilih peta"); f.title = "Google Maps"; f.allowFullscreen = true; f.hidden = info.hidden = true;
+  const muat = () => { if (mode === "pilahin") return; const m = peta(), c = pin || m.getCenter(), u = urlGoogle(c.lat, c.lng, pin ? Math.max(m.getZoom(), 17) : m.getZoom(), mode === "satelit", !!pin || pilih); if (f.src !== u) f.src = u; };
+  const ke = (k, titik) => { const m = peta(); if (!m) return; if (mode === "pilahin" && k !== mode && induk.offsetHeight) f.style.height = induk.offsetHeight + "px"; mode = k; pin = titik || (k === "pilahin" ? null : pin); if (titik) asal = m.getCenter(); const g = k !== "pilahin"; induk.hidden = g; f.hidden = info.hidden = !g; [...bar.children].forEach(b => b.setAttribute("aria-pressed", b.dataset.k === k)); if (g) muat(); else m.invalidateSize(); };
+  Object.entries({pilahin:"PILAHIN", google:"Google Maps", satelit:"Satelit"}).forEach(([k, t]) => { const b = tbl(t, () => ke(k)); b.dataset.k = k; b.setAttribute("aria-pressed", k === "pilahin"); bar.append(b); });
+  induk.before(bar); induk.after(f, info);
+  return {ke, ikuti: m => m.on("moveend", () => { if (mode === "pilahin") return; if (pin && m.distance(asal, m.getCenter()) > 60) pin = null; clearTimeout(tunda); tunda = setTimeout(muat, 150); })};
+}
 function buatPeta(kotak, pusat){
   const p = pusat || PETA_AWAL, m = L.map(kotak, {scrollWheelZoom:false, maxZoom:19}).setView([p[0], p[1]], p[2]); pasangAlas(m, false);
   m.zoomControl._zoomInButton.title = "Perbesar"; m.zoomControl._zoomOutButton.title = "Perkecil"; m.on("focus", () => m.scrollWheelZoom.enable()); m.on("blur", () => m.scrollWheelZoom.disable()); return m;
@@ -1311,17 +1324,17 @@ function tampilPeta(){
     peta = buatPeta("petaUtama", ATUR.pusat); if (alasKini === "ringan") pasangAlas(peta, true); L.control.scale({imperial:false}).addTo(peta);
     lapisJangkau = L.layerGroup().addTo(peta); lapisUkur = L.layerGroup().addTo(peta);
     kelompok = L.markerClusterGroup({maxClusterRadius:38, showCoverageOnHover:false, iconCreateFunction:c => L.divIcon({className:"", iconSize:[42, 42], html:`<span class="gugus">${c.getChildCount()}</span>`})}).addTo(peta);
-    peta.on("moveend", analisis); peta.on("click", e => { if (ukuran) return tambahUkur(e.latlng); const t = tempatDi(peta, e.latlng, 14); if (t) popupTempat(peta, t, ["Lapor di sini", laporDi]); }); gambarPeta();
+    peta.on("moveend", analisis); saklar.ikuti(peta); const jauh = () => $("petaUtama").classList.toggle("jauh", peta.getZoom() < 16); peta.on("zoomend", jauh); jauh(); peta.on("click", e => { if (ukuran) return tambahUkur(e.latlng); const t = tempatDi(peta, e.latlng, 14); if (t) popupTempat(peta, t, ["Lapor di sini", laporDi]); }); gambarPeta();
   }
   peta.invalidateSize(); if (!sudahPas && TITIK.length) { ATUR.pusat ? peta.setView([ATUR.pusat[0], ATUR.pusat[1]], ATUR.pusat[2], {animate:false}) : pasTitik(); sudahPas = true; }
 }
-function isiPopup(t){ const d = el("div"), s = SEKOLAH.find(x => x.id === t.sekolah); d.append(el("b", t.nama), el("span", t.jenis === "masalah" ? `Prioritas ${t.prioritas.toLowerCase()}, ${t.status.toLowerCase()}${t.sampah ? ". Jenis: " + t.sampah : ""}${t.waktu ? ". Dilaporkan " + tglIndo(t.waktu.slice(0, 10)) : ""}` : JENIS_TITIK[t.jenis][0])); if (s) d.append(el("br"), el("span", s.nama)); d.append(el("br")); const a = el("a", "Petunjuk arah"); a.href = `https://www.google.com/maps/dir/?api=1&destination=${t.lat},${t.lng}`; a.target = "_blank"; a.rel = "noopener"; d.append(a); return d; }
+function isiPopup(t){ const d = el("div"), s = SEKOLAH.find(x => x.id === t.sekolah); d.append(el("b", t.nama), el("span", t.jenis === "masalah" ? `Prioritas ${t.prioritas.toLowerCase()}, ${t.status.toLowerCase()}${t.sampah ? ". Jenis: " + t.sampah : ""}${t.waktu ? ". Dilaporkan " + tglIndo(t.waktu.slice(0, 10)) : ""}` : JENIS_TITIK[t.jenis][0])); if (s) d.append(el("br"), el("span", s.nama)); d.append(el("br")); const a = el("a", "Petunjuk arah"); a.href = `https://www.google.com/maps/dir/?api=1&destination=${t.lat},${t.lng}`; a.target = "_blank"; a.rel = "noopener"; const g = tbl("Lihat di Google Maps", () => saklar.ke("google", {lat:t.lat, lng:t.lng})); g.className = "tblPopup"; d.append(a, g); return d; }
 function bukaTitik(t){ const m = tanda[t.id]; if (!m) return; peta.setView([t.lat, t.lng], Math.max(peta.getZoom(), 17), {animate:false}); kelompok.zoomToShowLayer(m, () => m.openPopup()); $("petaUtama").scrollIntoView({block:"nearest"}); }
 function gambarPeta(){
   const d = $("dafTitik"), fok = document.activeElement && document.activeElement.dataset.id, isi = TITIK.filter(t => lolos(t)); d.replaceChildren(); let buka1 = null;
   if (peta) {
     for (const [k, m] of Object.entries(tanda)) if (m.isPopupOpen()) buka1 = k; tanda = {};
-    const baru = isi.map(t => tanda[t.id] = L.marker([t.lat, t.lng], {icon:ikon(t), title:t.nama, alt:t.nama}).bindPopup(() => isiPopup(t))); kelompok.clearLayers(); kelompok.addLayers(baru);
+    const baru = isi.map(t => tanda[t.id] = L.marker([t.lat, t.lng], {icon:ikon(t), title:t.nama, alt:t.nama}).bindPopup(() => isiPopup(t)).bindTooltip(document.createTextNode(t.nama).textContent.replace(/[&<>]/g, x => ({"&":"&amp;", "<":"&lt;", ">":"&gt;"}[x])), {permanent:true, direction:"bottom", offset:[0, 17], className:"namaTitik"})); kelompok.clearLayers(); kelompok.addLayers(baru);
     if (lapisPanas) { lapisPanas.remove(); lapisPanas = null; }
     if (nyala.panas) { const p = TITIK.filter(t => t.jenis === "masalah" && lolos(t, true)); if (p.length && peta.getSize().x) lapisPanas = L.heatLayer(p.map(t => [t.lat, t.lng, {Darurat:1, Tinggi:.8, Sedang:.55, Rendah:.35}[t.prioritas] || .5]), {radius:38, blur:26, maxZoom:17, minOpacity:.35}).addTo(peta); }
     lapisJangkau.clearLayers(); if (nyala.jangkau) TITIK.filter(t => t.jenis === "tong" && lolos(t, true)).forEach(t => L.circle([t.lat, t.lng], {radius:JARAK_TONG, color:"#0f5c3f", weight:2, fillColor:"#2c9150", fillOpacity:.17, interactive:false}).addTo(lapisJangkau));
@@ -1354,7 +1367,8 @@ function isiFSekolah(){ const v = $("fSekolah").value, a = !WARGA && SEKOLAH.len
 function layarPenuh(v){ $("ruangPeta").classList.toggle("penuh", v); document.body.style.overflow = v ? "hidden" : ""; $("penuh").setAttribute("aria-pressed", v); $("penuh").textContent = v ? "Tutup" : "Layar penuh"; if (peta) peta.invalidateSize(); }
 $("penuh").onclick = () => layarPenuh(!$("ruangPeta").classList.contains("penuh")); addEventListener("keydown", e => { if (e.key === "Escape" && $("ruangPeta").classList.contains("penuh")) { layarPenuh(false); $("penuh").focus(); } });
 $("keLokasi").onclick = () => lokasiku(peta, $("pesanPeta")); $("semuaTitik").onclick = pasTitik; $("satelit").onclick = () => { const c = peta.getCenter().wrap(); open(urlSatelit(c.lat, c.lng), "_blank", "noopener"); };
-kotakCari(() => peta, $("petaUtama"));
+kotakCari(() => peta, $("petaUtama")); const saklar = saklarPeta(() => peta, $("petaUtama"), "Google Maps menampilkan nama tempat. Titik tong dan laporan ada di tombol PILAHIN.");
+document.querySelector(".panelPeta").addEventListener("click", e => { if (e.target.closest("input,button") && !e.target.closest("#tabPeta")) saklar.ke("pilahin"); }, true);
 function laporDi(t){ if (LINK && !WARGA) { location.hash = "temuan"; return; } resetTemuan(); $("t_lokasi").value = t.nama.slice(0, 60); awalLapor = [t.lat, t.lng]; location.hash = "temuan"; }
 function tongTerdekat(){ return new Promise((ya, tidak) => { const t = TITIK.filter(x => x.jenis === "tong"); if (!t.length) return tidak(new Error("Belum ada tong yang ditandai di peta.")); if (!navigator.geolocation) return tidak(new Error("Perangkat ini tidak mendukung lokasi."));
   navigator.geolocation.getCurrentPosition(g => { const a = {lat:g.coords.latitude, lng:g.coords.longitude}; ya(t.map(x => [x, jarak(a, x)]).sort((x, y) => x[1] - y[1])[0]); }, e => tidak(new Error(e.code === 1 ? "Izin lokasi ditolak, jadi jaraknya tidak bisa dihitung." : "Lokasimu belum ditemukan. Coba lagi di tempat terbuka.")), {enableHighAccuracy:true, timeout:15000, maximumAge:30000}); }); }
@@ -1375,7 +1389,7 @@ $("unduhCsv").onclick = () => { const d = barisData(), k = ["jenis","nama","samp
 let ke = 0, petaT, awalLapor = null, urut = 0, laporan = null;
 $("tugasLapor").onclick = () => resetTemuan(); $("tambahTemuan").onclick = () => { resetTemuan(); location.hash = "temuan"; };
 function langkah(n, f){ ke = n; document.querySelectorAll("[data-l]").forEach(e => e.hidden = +e.dataset.l !== n); [...$("langkah").children].forEach((l, i) => { l.className = i < n ? "sudah" : ""; i === n ? l.setAttribute("aria-current","step") : l.removeAttribute("aria-current"); }); $("mundur").hidden = n === 0; $("maju").hidden = n === 3; $("galatT").textContent = "";
-  if (n === 1) { if (!petaT) { petaT = buatPeta("petaPilih", ATUR.pusat); petaT.on("click", e => petaT.panTo(e.latlng)); petaT.on("moveend", () => { clearTimeout(petaT._tunda); petaT._tunda = setTimeout(sekitar, 500); }); kotakCari(() => petaT, document.querySelector(".bidik"), t => { if (!$("t_lokasi").value.trim()) $("t_lokasi").value = t.nama.slice(0, 60); }); } petaT.invalidateSize(); if (awalLapor) { petaT.setView(awalLapor, 18, {animate:false}); awalLapor = null; } }
+  if (n === 1) { if (!petaT) { petaT = buatPeta("petaPilih", ATUR.pusat); petaT.on("click", e => petaT.panTo(e.latlng)); petaT.on("moveend", () => { clearTimeout(petaT._tunda); petaT._tunda = setTimeout(sekitar, 500); }); saklarPeta(() => petaT, document.querySelector(".bidik"), "Penanda merah adalah lokasi yang kamu pilih. Tekan PILAHIN untuk menggesernya.", true).ikuti(petaT); kotakCari(() => petaT, document.querySelector(".bidik"), t => { if (!$("t_lokasi").value.trim()) $("t_lokasi").value = t.nama.slice(0, 60); }); } petaT.invalidateSize(); if (awalLapor) { petaT.setView(awalLapor, 18, {animate:false}); awalLapor = null; } }
   if (f) { const h = document.querySelector(`[data-l="${n}"] h3, [data-l="${n}"] .prior`); h.tabIndex = -1; h.focus({preventScroll:true}); $("langkah").scrollIntoView({block:"nearest"}); } }
 function sekitar(){ const t = petaT.getZoom() >= 16 && tempatDi(petaT, petaT.getCenter(), 70), k = $("sekitar"); k.replaceChildren(); if (t) k.append(el("span", `Dekat ${t.nama}. `), tbl("Pakai nama ini", () => { $("t_lokasi").value = "dekat " + t.nama.slice(0, 54); k.replaceChildren(); })); }
 function resetTemuan(){ urut++; awalLapor = null; $("sekitar").replaceChildren(); laporan = null; $("fotoTemuan").hidden = true; $("pesanT").textContent = "Foto boleh dilewati."; $("t_lokasi").value = ""; $("pesanKirim").textContent = $("pesanGps").textContent = ""; $("tautanWa").hidden = true; $("kirim").hidden = !LINK; $("kirim").disabled = false; document.querySelectorAll("#hal-temuan input[type=radio]").forEach(r => r.checked = false); $("t_masalah").selectedIndex = $("t_jenis").selectedIndex = 0; if (petaT && ATUR.pusat) petaT.setView([ATUR.pusat[0], ATUR.pusat[1]], ATUR.pusat[2]); langkah(0); }
